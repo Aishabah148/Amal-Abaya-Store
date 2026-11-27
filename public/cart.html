@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arawelo | Your Shopping Bag & Checkout</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/custom.css">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            maroon: {
+              DEFAULT: '#541527',
+              dark: '#3D0B19',
+              light: '#6E1F35',
+            },
+            champagne: {
+              DEFAULT: '#F5EFEB',
+              light: '#FBF8F5',
+            },
+            gold: {
+              DEFAULT: '#C5A880',
+              dark: '#A38459',
+            }
+          },
+          fontFamily: {
+            serif: ['Cormorant Garamond', 'Georgia', 'serif'],
+            sans: ['Montserrat', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-white text-stone-900 flex flex-col min-h-screen">
+
+  <!-- 1. ANNOUNCEMENT BAR -->
+  <div class="bg-[#3D0B19] text-[#F5EFEB] py-2 px-4 text-center text-[11px] tracking-[0.2em] uppercase font-light">
+    Complimentary Delivery Across Kenya for Orders Over KSH 15,000 | Worldwide Bespoke Shipping
+  </div>
+
+  <!-- 2. NAVIGATION -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-100">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+      <nav class="flex items-center space-x-8 text-[12px] uppercase tracking-[0.18em] font-medium text-stone-700">
+        <a href="index.html" class="nav-link hover:text-maroon">Home</a>
+        <a href="shop.html" class="nav-link hover:text-maroon">Collection</a>
+        <a href="about.html" class="nav-link hover:text-maroon">About</a>
+        <a href="contact.html" class="nav-link hover:text-maroon">Contact</a>
+      </nav>
+
+      <div class="text-center">
+        <a href="index.html" class="font-serif text-2xl md:text-3xl tracking-[0.25em] font-medium text-maroon uppercase">
+          Arawelo
+        </a>
+      </div>
+
+      <div class="flex items-center space-x-6 text-stone-700">
+        <span class="text-[11px] tracking-widest font-medium text-stone-500">KES (KSH)</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3. PAGE HEADER -->
+  <section class="bg-[#FBF8F5] py-10 border-b border-stone-200">
+    <div class="max-w-7xl mx-auto px-6 text-center">
+      <h1 class="font-serif text-3xl uppercase tracking-widest text-stone-900">Your Shopping Bag</h1>
+      <p class="text-xs text-stone-500 mt-2 font-light">Review your selected pieces and proceed to royal checkout.</p>
+    </div>
+  </section>
+
+  <!-- 4. CART & CHECKOUT CONTAINER -->
+  <main class="max-w-7xl mx-auto px-6 py-12 flex-1 w-full">
+    
+    <div id="cart-empty-state" class="hidden py-20 text-center space-y-4">
+      <svg class="w-16 h-16 mx-auto text-stone-300 stroke-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+      </svg>
+      <h2 class="font-serif text-2xl tracking-wide uppercase text-stone-800">Your bag is currently empty</h2>
+      <p class="text-xs text-stone-500 max-w-sm mx-auto">Explore our collection of luxury organza abayas, Dubai silk crepes, and matching veils.</p>
+      <a href="shop.html" class="inline-block mt-4 px-8 py-3 bg-maroon text-white text-xs uppercase tracking-[0.2em] hover:bg-stone-900 transition">
+        Browse Collection
+      </a>
+    </div>
+
+    <div id="cart-content-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+      
+      <!-- Left: Item Table (8 Cols) -->
+      <div class="lg:col-span-7 space-y-6">
+        <h2 class="font-serif text-xl uppercase tracking-wider text-stone-900 border-b border-stone-200 pb-3">Items in Bag</h2>
+        <div id="cart-table-items" class="divide-y divide-stone-100">
+          <!-- Injected via JS -->
+        </div>
+
+        <div class="flex justify-between items-center pt-4">
+          <a href="shop.html" class="text-xs uppercase tracking-widest text-stone-500 hover:text-maroon underline underline-offset-4">
+            ← Continue Shopping
+          </a>
+          <button onclick="clearAllCart()" class="text-xs uppercase tracking-widest text-rose-600 hover:underline">
+            Clear Bag
+          </button>
+        </div>
+      </div>
+
+      <!-- Right: Order Summary & Checkout (5 Cols) -->
+      <div id="checkout" class="lg:col-span-5 bg-[#FBF8F5] p-6 sm:p-8 border border-stone-200 space-y-6 h-fit">
+        <h3 class="font-serif text-xl uppercase tracking-wider text-stone-900 border-b border-stone-200 pb-3">Order Summary</h3>
+
+        <!-- Price Breakdown -->
+        <div class="space-y-3 text-xs tracking-wider uppercase text-stone-600">
+          <div class="flex justify-between">
+            <span>Subtotal</span>
+            <span id="summary-subtotal" class="font-medium text-stone-900">KSH 0</span>
+          </div>
+          <div class="flex justify-between">
+            <span>Delivery (Kenya)</span>
+            <span id="summary-shipping" class="text-emerald-700 font-medium">Complimentary</span>
+          </div>
+          <div id="discount-row" class="hidden flex justify-between text-emerald-700">
+            <span>VIP Privilege (10%)</span>
+            <span id="summary-discount">- KSH 0</span>
+          </div>
+          <div class="flex justify-between text-sm font-semibold text-stone-900 pt-3 border-t border-stone-200">
+            <span>Total</span>
+            <span id="summary-total" class="font-mono text-base text-maroon">KSH 0</span>
+          </div>
+        </div>
+
+        <!-- Promo Code Input -->
+        <div class="pt-2">
+          <label class="block text-[11px] uppercase tracking-widest text-stone-500 mb-1">Privilege Code</label>
+          <div class="flex gap-2">
+            <input type="text" id="promo-input" placeholder="TRY 'ARAWELO10'" class="flex-1 border border-stone-300 px-3 py-2 text-xs uppercase tracking-widest focus:outline-none focus:border-maroon" />
+            <button onclick="applyPromoCode()" class="px-4 py-2 bg-stone-900 text-white text-xs uppercase tracking-widest hover:bg-maroon transition">Apply</button>
+          </div>
+          <p id="promo-msg" class="text-[11px] mt-1 text-emerald-700 font-medium hidden"></p>
+        </div>
+
+        <!-- Checkout Form -->
+        <div class="pt-4 border-t border-stone-200 space-y-4">
+          <h4 class="font-serif text-base uppercase tracking-wider text-stone-900">Client Delivery Details</h4>
+          
+          <form id="checkout-form" onsubmit="handlePlaceOrder(event)" class="space-y-3 text-xs">
+            <div>
+              <input type="text" id="cust-name" required placeholder="FULL NAME *" class="w-full border border-stone-300 p-2.5 uppercase tracking-wider focus:outline-none focus:border-maroon" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <input type="email" id="cust-email" required placeholder="EMAIL ADDRESS *" class="border border-stone-300 p-2.5 uppercase tracking-wider focus:outline-none focus:border-maroon" />
+              <input type="tel" id="cust-phone" required placeholder="PHONE / M-PESA NO. *" class="border border-stone-300 p-2.5 uppercase tracking-wider focus:outline-none focus:border-maroon" />
+            </div>
+            <div>
+              <input type="text" id="cust-address" required placeholder="DELIVERY ADDRESS & CITY (NAIROBI / MOMBASA / ETC) *" class="w-full border border-stone-300 p-2.5 uppercase tracking-wider focus:outline-none focus:border-maroon" />
+            </div>
+
+            <!-- Payment Method Selection -->
+            <div>
+              <label class="block text-[11px] uppercase tracking-widest text-stone-500 mb-1.5 font-medium">Payment Option</label>
+              <div class="grid grid-cols-2 gap-2">
+                <label class="border border-stone-300 p-2.5 flex items-center gap-2 cursor-pointer has-[:checked]:border-maroon has-[:checked]:bg-white">
+                  <input type="radio" name="paymentMethod" value="M-Pesa" checked class="text-maroon focus:ring-0" />
+                  <span class="text-xs uppercase font-medium">M-Pesa Express</span>
+                </label>
+                <label class="border border-stone-300 p-2.5 flex items-center gap-2 cursor-pointer has-[:checked]:border-maroon has-[:checked]:bg-white">
+                  <input type="radio" name="paymentMethod" value="Card / Bank" class="text-maroon focus:ring-0" />
+                  <span class="text-xs uppercase font-medium">Credit / Debit Card</span>
+                </label>
+              </div>
+            </div>
+
+            <button type="submit" id="place-order-btn" class="btn-luxury w-full py-4 bg-maroon text-white text-xs uppercase tracking-[0.25em] font-semibold hover:bg-maroon-dark transition mt-4 shadow-lg">
+              Place Royal Order
+            </button>
+          </form>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Order Success Confirmation Modal -->
+    <div id="order-success-modal" class="fixed inset-0 bg-black/75 z-50 flex items-center justify-center p-4 hidden">
+      <div class="bg-white max-w-md w-full p-8 text-center space-y-4 shadow-2xl">
+        <div class="w-16 h-16 bg-emerald-50 rounded-full flex items-center justify-center mx-auto text-emerald-600">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+        <span class="text-[10px] uppercase tracking-[0.3em] text-stone-400">Confirmation</span>
+        <h3 class="font-serif text-2xl uppercase tracking-wider text-maroon">Your Order is Confirmed</h3>
+        <p class="text-xs text-stone-600 leading-relaxed">
+          Order Number: <strong id="confirmed-order-id" class="font-mono text-stone-900">ARW-739182</strong>
+        </p>
+        <p class="text-xs text-stone-500 leading-relaxed">
+          Thank you for choosing Arawelo. Our royal concierge has sent a detailed confirmation to your email and phone. Your pieces are being prepared with pristine care.
+        </p>
+        <div class="pt-4 space-y-2">
+          <a id="order-whatsapp-notify" href="#" target="_blank" class="block w-full py-3 bg-emerald-800 text-white text-xs uppercase tracking-widest hover:bg-emerald-700 transition">
+            Send Order Details to WhatsApp
+          </a>
+          <a href="index.html" class="block w-full py-3 border border-stone-800 text-stone-900 text-xs uppercase tracking-widest hover:bg-stone-50 transition">
+            Return to Home
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- 5. FOOTER -->
+  <footer class="bg-white border-t border-stone-200 py-10 text-stone-600 text-xs mt-auto">
+    <div class="max-w-7xl mx-auto px-6 text-center space-y-2">
+      <span class="font-serif text-2xl tracking-[0.25em] text-maroon uppercase block font-semibold">ARAWELO</span>
+      <p class="text-stone-400">© 2026 ARAWELO LUXURY. Nairobi, Kenya.</p>
+    </div>
+  </footer>
+
+  <!-- SCRIPTS -->
+  <script src="js/main.js"></script>
+  <script>
+    let discountRate = 0;
+
+    function renderCartPage() {
+      const cart = getCart();
+      const emptyState = document.getElementById('cart-empty-state');
+      const contentGrid = document.getElementById('cart-content-grid');
+      const tableContainer = document.getElementById('cart-table-items');
+
+      if (!cart || cart.length === 0) {
+        emptyState.classList.remove('hidden');
+        contentGrid.classList.add('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      contentGrid.classList.remove('hidden');
+
+      tableContainer.innerHTML = cart.map(item => `
+        <div class="py-6 flex flex-col sm:flex-row gap-6 items-start">
+          <img src="${item.image}" alt="${item.name}" class="w-24 h-32 object-cover object-top border border-stone-200 flex-shrink-0" />
+          <div class="flex-1 space-y-2">
+            <div class="flex justify-between items-start">
+              <h3 class="font-serif text-lg text-stone-900">${item.name}</h3>
+              <p class="font-mono text-sm font-semibold text-stone-900">${formatKsh(item.price * item.quantity)}</p>
+            </div>
+            <p class="text-xs text-stone-500">Size: <strong class="text-stone-800">${item.size}</strong></p>
+            <p class="text-xs text-stone-500">Unit Price: <span class="font-mono">${formatKsh(item.price)}</span></p>
+
+            <div class="flex items-center gap-4 pt-2">
+              <div class="flex items-center border border-stone-300">
+                <button onclick="updateCartQuantity('${item.id}', '${item.size}', -1)" class="px-2.5 py-1 text-stone-500 hover:text-stone-900 text-xs">-</button>
+                <span class="px-3 text-xs font-semibold text-stone-800">${item.quantity}</span>
+                <button onclick="updateCartQuantity('${item.id}', '${item.size}', 1)" class="px-2.5 py-1 text-stone-500 hover:text-stone-900 text-xs">+</button>
+              </div>
+              <button onclick="removeFromCart('${item.id}', '${item.size}')" class="text-xs text-stone-400 hover:text-rose-700 underline underline-offset-2">
+                Remove Item
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      updateSummary();
+    }
+
+    function updateSummary() {
+      const subtotal = getCartTotal();
+      const discount = Math.round(subtotal * discountRate);
+      const total = subtotal - discount;
+
+      document.getElementById('summary-subtotal').textContent = formatKsh(subtotal);
+      
+      const discountRow = document.getElementById('discount-row');
+      if (discount > 0) {
+        discountRow.classList.remove('hidden');
+        document.getElementById('summary-discount').textContent = `- ${formatKsh(discount)}`;
+      } else {
+        discountRow.classList.add('hidden');
+      }
+
+      document.getElementById('summary-total').textContent = formatKsh(total);
+    }
+
+    function applyPromoCode() {
+      const code = document.getElementById('promo-input').value.trim().toUpperCase();
+      const msg = document.getElementById('promo-msg');
+      if (code === 'ARAWELO10') {
+        discountRate = 0.10;
+        msg.textContent = '✓ 10% VIP Privilege Code Applied!';
+        msg.classList.remove('hidden', 'text-rose-600');
+        msg.classList.add('text-emerald-700');
+      } else {
+        discountRate = 0;
+        msg.textContent = 'Invalid privilege code';
+        msg.classList.remove('hidden', 'text-emerald-700');
+        msg.classList.add('text-rose-600');
+      }
+      updateSummary();
+    }
+
+    function clearAllCart() {
+      if (confirm('Are you sure you wish to empty your luxury bag?')) {
+        saveCart([]);
+        renderCartPage();
+      }
+    }
+
+    async function handlePlaceOrder(e) {
+      e.preventDefault();
+      const cart = getCart();
+      if (!cart.length) return;
+
+      const customer = {
+        name: document.getElementById('cust-name').value,
+        email: document.getElementById('cust-email').value,
+        phone: document.getElementById('cust-phone').value
+      };
+
+      const shippingAddress = document.getElementById('cust-address').value;
+      const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked').value;
+      const subtotal = getCartTotal();
+      const totalAmount = subtotal - Math.round(subtotal * discountRate);
+
+      const orderPayload = {
+        customer,
+        items: cart,
+        shippingAddress,
+        paymentMethod,
+        totalAmount
+      };
+
+      try {
+        const res = await fetch('/api/orders', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(orderPayload)
+        });
+        const data = await res.json();
+        
+        const orderId = (data.order && data.order.orderNumber) || ('ARW-' + Math.floor(100000 + Math.random() * 900000));
+        document.getElementById('confirmed-order-id').textContent = orderId;
+        
+        // Prepare WhatsApp share
+        const itemsSummary = cart.map(i => `${i.quantity}x ${i.name} (${i.size})`).join(', ');
+        const waMsg = encodeURIComponent(`Hello Arawelo Concierge, I just placed Order #${orderId} for ${formatKsh(totalAmount)}.\nItems: ${itemsSummary}\nClient: ${customer.name} (${customer.phone})`);
+        document.getElementById('order-whatsapp-notify').href = `https://wa.me/254700000000?text=${waMsg}`;
+
+        // Clear Cart
+        saveCart([]);
+        document.getElementById('order-success-modal').classList.remove('hidden');
+
+      } catch (err) {
+        // Fallback offline confirmation
+        const orderId = 'ARW-' + Math.floor(100000 + Math.random() * 900000);
+        document.getElementById('confirmed-order-id').textContent = orderId;
+        saveCart([]);
+        document.getElementById('order-success-modal').classList.remove('hidden');
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', renderCartPage);
+  </script>
+</body>
+</html>

@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amal Abaya | Luxury Hijab & Modest Fashion Store</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            maroon: {
+              800: '#58111A',
+              900: '#420C13',
+              950: '#2E070D',
+            },
+            cream: {
+              50: '#FCFBF9',
+              100: '#FAF7F2',
+              200: '#F5ECE1',
+              300: '#EBDCCE',
+            },
+            sand: '#EAE1D5',
+            gold: '#C5A059',
+          },
+          fontFamily: {
+            serif: ['Cinzel', 'Playfair Display', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="bg-white text-stone-900 selection:bg-maroon-800 selection:text-white">
+
+  <!-- ================= TOP LUXURY BANNER ================= -->
+  <div class="bg-maroon-900 text-cream-100 text-[11px] tracking-widest uppercase py-2 px-4 text-center font-medium flex items-center justify-center gap-3">
+    <span>✨ Complimentary Luxury Gift Packaging On All Orders</span>
+    <span class="hidden sm:inline">•</span>
+    <span class="hidden sm:inline">Direct Delivery in Serrekunda & Nationwide</span>
+  </div>
+
+  <!-- ================= MINIMALIST EDITORIAL NAVBAR ================= -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-100 transition-all duration-300" id="mainHeader">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Brand Logo -->
+      <a href="#" class="flex flex-col text-left group">
+        <span class="font-serif text-2xl sm:text-3xl font-bold tracking-[0.2em] text-maroon-800 uppercase group-hover:text-maroon-900 transition-colors">
+          AMAL ABAYA
+        </span>
+        <span class="text-[9px] tracking-[0.35em] uppercase text-stone-600 -mt-0.5">
+          Haute Modestie • Serrekunda
+        </span>
+      </a>
+
+      <!-- Center Minimal Navigation (Matching Reference Screenshot) -->
+      <nav class="hidden md:flex items-center gap-8 font-medium text-xs tracking-[0.2em] uppercase text-stone-700">
+        <a href="#home" class="hover:text-maroon-800 transition-colors">Home</a>
+        <a href="#new-arrivals" class="hover:text-maroon-800 transition-colors">New Arrivals</a>
+        <a href="#collection" class="hover:text-maroon-800 transition-colors">Abayas</a>
+        <a href="#about" class="hover:text-maroon-800 transition-colors">About</a>
+        <a href="#contact" class="hover:text-maroon-800 transition-colors">Contact Us</a>
+      </nav>
+
+      <!-- Right Utility Icons: Phone, WhatsApp, Bag -->
+      <div class="flex items-center gap-3 sm:gap-4">
+        <!-- Direct Phone / WhatsApp Icon -->
+        <a href="https://wa.me/220877042515?text=Hello%20Amal%20Abaya%2C%20I%20would%20like%20to%20inquire%20about%20your%20collection." 
+           target="_blank" 
+           class="p-2.5 rounded-full hover:bg-stone-100 text-stone-700 hover:text-emerald-700 transition-colors hidden sm:flex items-center gap-1.5 text-xs font-medium" 
+           title="Chat with us on WhatsApp">
+          <i data-lucide="message-circle" class="w-4 h-4 text-emerald-600"></i>
+          <span class="hidden lg:inline text-[11px] tracking-wider uppercase text-stone-600">877042515</span>
+        </a>
+
+        <!-- Shopping Bag Trigger -->
+        <button id="openBagBtn" class="relative p-2.5 rounded-full hover:bg-stone-100 text-maroon-800 transition-all flex items-center gap-1">
+          <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+          <span id="bagCountBadge" class="absolute -top-1 -right-1 bg-maroon-800 text-white text-[10px] font-bold rounded-full w-4 h-4 flex items-center justify-center">0</span>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobileMenuBtn" class="md:hidden p-2 text-stone-800 hover:bg-stone-100 rounded-lg">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobileMenu" class="md:hidden hidden border-t border-stone-100 bg-white px-6 py-6 space-y-4 text-xs font-semibold uppercase tracking-[0.2em] text-stone-700">
+      <a href="#home" class="block py-1 hover:text-maroon-800 mobile-nav-link">Home</a>
+      <a href="#new-arrivals" class="block py-1 hover:text-maroon-800 mobile-nav-link">New Arrivals</a>
+      <a href="#collection" class="block py-1 hover:text-maroon-800 mobile-nav-link">Abayas Collection</a>
+      <a href="#about" class="block py-1 hover:text-maroon-800 mobile-nav-link">Our Heritage & Craft</a>
+      <a href="#contact" class="block py-1 hover:text-maroon-800 mobile-nav-link">Contact Us (Serrekunda)</a>
+      <div class="pt-3 border-t border-stone-100 flex items-center justify-between text-[11px]">
+        <span>Direct Phone: 877042515</span>
+        <a href="https://wa.me/220877042515" class="text-emerald-700 font-bold">WhatsApp Us</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= SPLIT HERO SECTION (MATCHING REFERENCE EXACTLY) ================= -->
+  <section id="home" class="relative w-full overflow-hidden bg-white">
+    <div class="grid grid-cols-1 lg:grid-cols-2 min-h-[580px] lg:min-h-[660px]">
+      
+      <!-- Left Half: Deep Maroon Luxury Box -->
+      <div class="bg-maroon-800 text-white flex flex-col justify-center px-8 sm:px-14 lg:px-20 py-16 lg:py-24 space-y-6">
+        
+        <span class="text-sand text-xs tracking-[0.3em] uppercase font-medium">
+          Haute Modest Fashion • Serrekunda
+        </span>
+
+        <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal tracking-[0.12em] uppercase leading-[1.25] text-cream-50">
+          DISCOVER AMAL'S LUXURY <br class="hidden sm:inline"/>
+          ABAYA COLLECTION
+        </h1>
+
+        <p class="text-cream-200 text-xs sm:text-sm tracking-wide font-light max-w-md leading-relaxed">
+          Elegance sculpted in pure white, royal crepe, and imperial silks. Handcrafted with bespoke precision for women of grace.
+        </p>
+
+        <div class="pt-2">
+          <a href="#new-arrivals" 
+             class="inline-block bg-sand hover:bg-cream-100 text-maroon-900 text-xs font-semibold tracking-[0.25em] uppercase px-8 py-3.5 transition-all duration-300 shadow-sm hover:shadow hover:-translate-y-0.5">
+            SHOP NOW
+          </a>
+        </div>
+
+        <div class="pt-6 border-t border-white/10 flex items-center gap-6 text-[11px] text-cream-200/80 tracking-widest uppercase">
+          <span>• 100% Modest Cut</span>
+          <span>• Tailored Sizes 52 - 60</span>
+        </div>
+
+      </div>
+
+      <!-- Right Half: Pure White Hijab & Abaya Hero Portrait -->
+      <div class="relative w-full h-[450px] sm:h-[550px] lg:h-full bg-stone-100 overflow-hidden flex items-center justify-center">
+        <img src="/images/hero-white-abaya.png" 
+             alt="Royal Medina Pure White Luxury Abaya" 
+             class="w-full h-full object-cover object-top transition-transform duration-700 hover:scale-105">
+        
+        <!-- Subtle gradient overlay at base -->
+        <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/40 to-transparent flex items-end p-6 text-white">
+          <div>
+            <span class="text-[10px] tracking-[0.3em] uppercase text-sand">Signature Edition</span>
+            <p class="font-serif text-base sm:text-lg font-light tracking-widest">Royal Medina Pure White Abaya</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= VALUE HIGHLIGHTS ================= -->
+  <section class="border-y border-stone-200 bg-cream-50 py-6">
+    <div class="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-6 text-center text-xs tracking-[0.18em] uppercase text-stone-700">
+      <div class="flex items-center justify-center gap-2">
+        <i data-lucide="sparkles" class="w-4 h-4 text-maroon-800"></i>
+        <span>Imperial Dubai Crepe</span>
+      </div>
+      <div class="flex items-center justify-center gap-2">
+        <i data-lucide="scissors" class="w-4 h-4 text-maroon-800"></i>
+        <span>Custom Lengths 52 - 60</span>
+      </div>
+      <div class="flex items-center justify-center gap-2">
+        <i data-lucide="map-pin" class="w-4 h-4 text-maroon-800"></i>
+        <span>Serrekunda Boutique</span>
+      </div>
+      <div class="flex items-center justify-center gap-2">
+        <i data-lucide="message-square" class="w-4 h-4 text-emerald-700"></i>
+        <span>Instant WhatsApp Orders</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= NEW ARRIVALS (MATCHING EDITORIAL GRID IN SCREENSHOT) ================= -->
+  <section id="new-arrivals" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <!-- Section Title Centered in Spaced Serif -->
+    <div class="text-center mb-12 sm:mb-16">
+      <h2 class="font-serif text-2xl sm:text-3xl tracking-[0.25em] uppercase text-stone-900 font-normal">
+        NEW ARRIVALS
+      </h2>
+      <div class="w-12 h-0.5 bg-maroon-800 mx-auto mt-3"></div>
+      <p class="text-xs text-stone-600 tracking-widest uppercase mt-3">
+        The Latest Haute-Couture Releases
+      </p>
+    </div>
+
+    <!-- 3-Column Editorial Grid (Exactly Matching Reference Screenshot) -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10" id="newArrivalsGrid">
+      <!-- Injected dynamically via JavaScript -->
+    </div>
+
+    <!-- Centered "SEE ALL PRODUCTS" Button (Matching Screenshot) -->
+    <div class="text-center mt-12 sm:mt-16">
+      <a href="#collection" 
+         class="inline-block bg-maroon-800 hover:bg-maroon-900 text-white font-medium text-xs tracking-[0.25em] uppercase px-10 py-4 transition-all duration-300 shadow-md hover:shadow-lg hover:-translate-y-0.5">
+        SEE ALL PRODUCTS
+      </a>
+    </div>
+
+  </section>
+
+  <!-- ================= COMPLETE COLLECTION CATALOG & FILTERS ================= -->
+  <section id="collection" class="py-16 sm:py-24 bg-cream-50/60 border-t border-stone-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center mb-10">
+        <span class="text-maroon-800 text-[11px] tracking-[0.3em] uppercase font-bold">The Haute Gallery</span>
+        <h2 class="font-serif text-3xl sm:text-4xl tracking-[0.2em] uppercase text-stone-900 mt-2 font-normal">
+          Complete Abaya Collection
+        </h2>
+        <p class="text-xs text-stone-600 tracking-wider mt-2">
+          Explore all 15 handcrafted modest masterpieces, from everyday crepe to gala evening wear.
+        </p>
+      </div>
+
+      <!-- Filter Controls & Search -->
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4 mb-10 pb-6 border-b border-stone-200">
+        
+        <!-- Category Filters -->
+        <div class="flex flex-wrap items-center justify-center md:justify-start gap-2 text-xs tracking-wider uppercase font-semibold" id="categoryFiltersContainer">
+          <button onclick="filterCategory('all')" class="cat-pill active px-4 py-2 border border-maroon-800 bg-maroon-800 text-white transition-all">
+            All (<span id="totalAbayaCount">15</span>)
+          </button>
+          <button onclick="filterCategory('luxury-abayas')" class="cat-pill px-4 py-2 border border-stone-300 bg-white text-stone-700 hover:border-maroon-800 transition-all">
+            Luxury Abayas
+          </button>
+          <button onclick="filterCategory('embroidered-occasion')" class="cat-pill px-4 py-2 border border-stone-300 bg-white text-stone-700 hover:border-maroon-800 transition-all">
+            Embroidered & Occasion
+          </button>
+          <button onclick="filterCategory('two-piece-kaftans')" class="cat-pill px-4 py-2 border border-stone-300 bg-white text-stone-700 hover:border-maroon-800 transition-all">
+            Two-Piece Sets & Kaftans
+          </button>
+          <button onclick="filterCategory('premium-hijabs')" class="cat-pill px-4 py-2 border border-stone-300 bg-white text-stone-700 hover:border-maroon-800 transition-all">
+            Chiffon Hijabs
+          </button>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="relative w-full md:w-72">
+          <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-stone-600"></i>
+          <input type="text" id="abayaSearchInput" placeholder="Search by color, fabric, style..." 
+                 class="w-full bg-white border border-stone-300 pl-9 pr-4 py-2 text-xs focus:outline-none focus:border-maroon-800 tracking-wide transition-all">
+        </div>
+
+      </div>
+
+      <!-- Main Collection Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10" id="fullCollectionGrid">
+        <!-- Rendered dynamically via JavaScript -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= ABOUT AMAL ABAYA & SERREKUNDA BOUTIQUE ================= -->
+  <section id="about" class="py-16 sm:py-24 bg-white border-t border-stone-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Story Mosaic -->
+        <div class="lg:col-span-6 grid grid-cols-2 gap-4">
+          <div class="space-y-4">
+            <div class="overflow-hidden shadow-sm aspect-[3/4] bg-stone-100">
+              <img src="/images/amber-embroidered.png" alt="Handcrafted Amber Abaya" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+            </div>
+            <div class="p-6 bg-cream-100 text-center">
+              <span class="font-serif text-2xl text-maroon-800 block">Serrekunda</span>
+              <span class="text-[10px] tracking-widest uppercase text-stone-600">Bespoke Atelier</span>
+            </div>
+          </div>
+          <div class="space-y-4 pt-8">
+            <div class="p-6 bg-maroon-800 text-white text-center">
+              <span class="font-serif text-2xl text-sand block">100% Modest</span>
+              <span class="text-[10px] tracking-widest uppercase text-cream-200">No Compromise on Grace</span>
+            </div>
+            <div class="overflow-hidden shadow-sm aspect-[3/4] bg-stone-100">
+              <img src="/images/dusty-rose-lace.png" alt="Dusty Rose Lace" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+            </div>
+          </div>
+        </div>
+
+        <!-- Story Details -->
+        <div class="lg:col-span-6 space-y-6">
+          <span class="text-maroon-800 text-xs tracking-[0.3em] uppercase font-bold">
+            The Atelier
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl text-stone-900 tracking-[0.15em] uppercase font-normal leading-tight">
+            Rooted in Modesty. <br/>Crafted with Imperial Grace.
+          </h2>
+          <p class="text-stone-600 text-xs sm:text-sm leading-relaxed tracking-wide">
+            <strong>Amal Abaya</strong> was born in Serrekunda with a pure dedication: to provide the modern Muslimah with haute-couture modest fashion that feels regal, effortless, and deeply respectful of modesty traditions.
+          </p>
+          <p class="text-stone-600 text-xs sm:text-sm leading-relaxed tracking-wide">
+            Each silhouette is individually cut from premium imported Korean Nida, Japanese silk-crepe, and lightweight flowy chiffon. From our pure white bridal abayas to our intricately embroidered evening wear, every garment embodies serene confidence.
+          </p>
+
+          <div class="grid grid-cols-2 gap-6 pt-4 border-t border-stone-200">
+            <div>
+              <span class="font-serif text-xl text-maroon-800 block font-normal">Direct From Atelier</span>
+              <p class="text-xs text-stone-600 mt-1">Every stitch inspected for flawless hemlines and drape.</p>
+            </div>
+            <div>
+              <span class="font-serif text-xl text-maroon-800 block font-normal">Instant Phone Service</span>
+              <p class="text-xs text-stone-600 mt-1">Direct support and personal styling on WhatsApp: 877042515.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT & SEND MESSAGE TO EMAIL & PHONE ================= -->
+  <section id="contact" class="py-16 sm:py-24 bg-cream-50/70 border-t border-stone-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        
+        <!-- Store Information -->
+        <div class="lg:col-span-5 space-y-6">
+          <span class="text-maroon-800 text-xs tracking-[0.3em] uppercase font-bold">
+            Direct Concierge
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl text-stone-900 tracking-[0.15em] uppercase font-normal">
+            Get in Touch With Amal Abaya
+          </h2>
+          <p class="text-xs sm:text-sm text-stone-600 leading-relaxed tracking-wide">
+            Whether you need custom length sizing, Eid preorder reservations, or styling advice, send us a message below. Your message goes straight to our email <strong>babybah22@icloud.com</strong> and you can chat with us directly on our phone.
+          </p>
+
+          <div class="space-y-4 pt-4 text-xs tracking-wider text-stone-800">
+            <div class="flex items-start gap-3">
+              <i data-lucide="map-pin" class="w-5 h-5 text-maroon-800 flex-shrink-0"></i>
+              <div>
+                <strong class="block text-stone-900 uppercase">Atelier Location</strong>
+                <span>Serrekunda, The Gambia</span>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3">
+              <i data-lucide="phone" class="w-5 h-5 text-maroon-800 flex-shrink-0"></i>
+              <div>
+                <strong class="block text-stone-900 uppercase">Direct Phone Line</strong>
+                <span>877042515 (+220 877042515)</span>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3">
+              <i data-lucide="mail" class="w-5 h-5 text-maroon-800 flex-shrink-0"></i>
+              <div>
+                <strong class="block text-stone-900 uppercase">Official Email</strong>
+                <span>babybah22@icloud.com</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Instant WhatsApp Action -->
+          <div class="pt-4">
+            <a href="https://wa.me/220877042515?text=Hello%20Amal%20Abaya%2C%20I%20am%20messaging%20you%20from%20your%20website%20in%20Serrekunda." 
+               target="_blank"
+               class="inline-flex items-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold tracking-widest uppercase px-6 py-3.5 shadow-sm transition-all">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+              <span>Instant Chat on WhatsApp</span>
+            </a>
+          </div>
+
+        </div>
+
+        <!-- Contact Form (Dispatches to Email babybah22@icloud.com + WhatsApp link) -->
+        <div class="lg:col-span-7 bg-white p-8 sm:p-10 border border-stone-200 shadow-sm">
+          <h3 class="font-serif text-xl sm:text-2xl text-stone-900 tracking-[0.15em] uppercase font-normal mb-2">
+            Send Customer Inquiry
+          </h3>
+          <p class="text-xs text-stone-600 mb-6">
+            All inquiries are delivered directly to <strong>babybah22@icloud.com</strong> and notified to our phone.
+          </p>
+
+          <form id="contactForm" onsubmit="handleContactSubmit(event)" class="space-y-4 text-xs">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block font-semibold uppercase tracking-wider text-stone-700 mb-1">Your Full Name *</label>
+                <input type="text" id="contactName" required placeholder="Amina Jallow" 
+                       class="w-full border border-stone-300 p-3 text-xs focus:outline-none focus:border-maroon-800">
+              </div>
+              <div>
+                <label class="block font-semibold uppercase tracking-wider text-stone-700 mb-1">Your Email Address *</label>
+                <input type="email" id="contactEmail" required placeholder="amina@example.com" 
+                       class="w-full border border-stone-300 p-3 text-xs focus:outline-none focus:border-maroon-800">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block font-semibold uppercase tracking-wider text-stone-700 mb-1">Your Phone Number</label>
+                <input type="tel" id="contactPhone" placeholder="877042515" 
+                       class="w-full border border-stone-300 p-3 text-xs focus:outline-none focus:border-maroon-800">
+              </div>
+              <div>
+                <label class="block font-semibold uppercase tracking-wider text-stone-700 mb-1">Subject</label>
+                <input type="text" id="contactSubject" placeholder="Order sizing, custom color, etc." 
+                       class="w-full border border-stone-300 p-3 text-xs focus:outline-none focus:border-maroon-800">
+              </div>
+            </div>
+
+            <div>
+              <label class="block font-semibold uppercase tracking-wider text-stone-700 mb-1">Your Message *</label>
+              <textarea id="contactMessage" required rows="4" placeholder="Hello Amal Abaya, I would like to inquire about..." 
+                        class="w-full border border-stone-300 p-3 text-xs focus:outline-none focus:border-maroon-800"></textarea>
+            </div>
+
+            <button type="submit" id="contactSubmitBtn" 
+                    class="w-full sm:w-auto bg-maroon-800 hover:bg-maroon-900 text-white font-semibold text-xs tracking-[0.25em] uppercase px-8 py-3.5 transition-all shadow-sm flex items-center justify-center gap-2">
+              <span>Send Message</span>
+              <i data-lucide="send" class="w-4 h-4"></i>
+            </button>
+          </form>
+
+          <!-- Post-submission WhatsApp quick action container -->
+          <div id="contactWhatsappShortcut" class="hidden mt-6 p-4 bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 space-y-2">
+            <p class="font-bold">✓ Message delivered to babybah22@icloud.com!</p>
+            <p>Want an instant reply on your phone right now? Click below to open WhatsApp with your message already typed:</p>
+            <a id="contactDirectWaBtn" href="#" target="_blank" class="inline-flex items-center gap-1.5 bg-emerald-700 text-white px-4 py-2 font-bold uppercase tracking-wider text-[11px]">
+              <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+              <span>Send To Phone on WhatsApp (877042515)</span>
+            </a>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="bg-maroon-950 text-cream-200 pt-16 pb-12 border-t border-maroon-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10 text-xs">
+        
+        <!-- Brand -->
+        <div class="space-y-4">
+          <span class="font-serif text-2xl tracking-[0.2em] uppercase text-cream-50 block">AMAL ABAYA</span>
+          <p class="text-cream-300/80 leading-relaxed font-light">
+            Luxury Modest Fashion Atelier based in Serrekunda. Handcrafted with bespoke attention to modesty, fabric density, and drape.
+          </p>
+          <p class="text-sand font-mono text-[11px]">Direct Line: +220 877042515</p>
+        </div>
+
+        <!-- Collections -->
+        <div>
+          <h4 class="font-serif tracking-[0.2em] uppercase text-sand mb-4 text-xs font-semibold">Collections</h4>
+          <ul class="space-y-2 text-cream-300/80">
+            <li><a href="#new-arrivals" class="hover:text-white transition-colors">New Arrivals</a></li>
+            <li><a href="#collection" class="hover:text-white transition-colors">Royal Medina White</a></li>
+            <li><a href="#collection" class="hover:text-white transition-colors">Sahara Rust Embroidery</a></li>
+            <li><a href="#collection" class="hover:text-white transition-colors">Two-Piece Kaftans</a></li>
+            <li><a href="#collection" class="hover:text-white transition-colors">Chiffon Hijabs</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact & Location -->
+        <div>
+          <h4 class="font-serif tracking-[0.2em] uppercase text-sand mb-4 text-xs font-semibold">Concierge</h4>
+          <ul class="space-y-2 text-cream-300/80">
+            <li><span>Location: Serrekunda, Gambia</span></li>
+            <li><a href="mailto:babybah22@icloud.com" class="hover:text-white">babybah22@icloud.com</a></li>
+            <li><a href="tel:877042515" class="hover:text-white">Phone: 877042515</a></li>
+            <li><a href="https://wa.me/220877042515" class="hover:text-emerald-400">WhatsApp: 877042515</a></li>
+          </ul>
+        </div>
+
+        <!-- Size Guide Quick Info -->
+        <div>
+          <h4 class="font-serif tracking-[0.2em] uppercase text-sand mb-4 text-xs font-semibold">Size Reference</h4>
+          <ul class="space-y-1.5 text-cream-300/80 text-[11px]">
+            <li><strong>Size 52:</strong> Height 5'0" – 5'2" (152–158 cm)</li>
+            <li><strong>Size 54:</strong> Height 5'2" – 5'4" (158–163 cm)</li>
+            <li><strong>Size 56:</strong> Height 5'4" – 5'6" (163–168 cm)</li>
+            <li><strong>Size 58:</strong> Height 5'6" – 5'8" (168–173 cm)</li>
+            <li><strong>Size 60:</strong> Height 5'8"+ (173–178 cm)</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-[11px] text-cream-300/60 gap-4 tracking-widest uppercase">
+        <p>© 2026 Amal Abaya Luxury Store. All rights reserved.</p>
+        <p>Serrekunda • Modest Luxury Fashion</p>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ================= PRODUCT QUICK VIEW & SIZE MODAL ================= -->
+  <div id="quickViewModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-stone-200">
+      
+      <div class="p-4 border-b border-stone-100 flex items-center justify-between">
+        <span class="text-[10px] uppercase tracking-[0.25em] text-stone-600">Amal Abaya • Detail View</span>
+        <button onclick="closeQuickViewModal()" class="p-1 hover:bg-stone-100 text-stone-700">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 p-6">
+        
+        <!-- Image Preview -->
+        <div class="aspect-[3/4] bg-stone-100 overflow-hidden">
+          <img id="modalProductImage" src="" alt="" class="w-full h-full object-cover">
+        </div>
+
+        <!-- Details -->
+        <div class="flex flex-col justify-between space-y-4">
+          <div>
+            <span class="text-[10px] tracking-[0.3em] uppercase text-maroon-800 font-bold" id="modalProductCategory">Luxury Abaya</span>
+            <h3 class="font-serif text-xl sm:text-2xl text-stone-900 font-normal uppercase tracking-wider mt-1" id="modalProductName">Title</h3>
+            
+            <p class="font-serif text-xl font-semibold text-stone-900 mt-2" id="modalProductPrice">KSH 5000.</p>
+            
+            <p class="text-xs text-stone-600 mt-3 leading-relaxed" id="modalProductDescription"></p>
+
+            <div class="mt-4 pt-3 border-t border-stone-100 space-y-1 text-xs text-stone-700">
+              <p><strong>Fabric:</strong> <span id="modalProductFabric">Premium Nida Crepe</span></p>
+              <p><strong>Color:</strong> <span id="modalProductColor">Signature</span></p>
+            </div>
+
+            <!-- Size Selector -->
+            <div class="mt-4">
+              <div class="flex items-center justify-between mb-2">
+                <label class="text-xs font-bold uppercase tracking-wider text-stone-800">Select Abaya Size:</label>
+                <span class="text-[10px] text-stone-600">Length based on height</span>
+              </div>
+              <div class="grid grid-cols-5 gap-2" id="modalSizeButtons">
+                <button type="button" onclick="selectModalSize('52')" class="size-btn py-2 text-xs border border-stone-300 font-medium">52</button>
+                <button type="button" onclick="selectModalSize('54')" class="size-btn py-2 text-xs border border-stone-300 font-medium selected">54</button>
+                <button type="button" onclick="selectModalSize('56')" class="size-btn py-2 text-xs border border-stone-300 font-medium">56</button>
+                <button type="button" onclick="selectModalSize('58')" class="size-btn py-2 text-xs border border-stone-300 font-medium">58</button>
+                <button type="button" onclick="selectModalSize('60')" class="size-btn py-2 text-xs border border-stone-300 font-medium">60</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Actions -->
+          <div class="space-y-2 pt-4 border-t border-stone-100">
+            <button onclick="addModalProductToBag()" 
+                    class="w-full bg-maroon-800 hover:bg-maroon-900 text-white font-medium text-xs tracking-[0.2em] uppercase py-3.5 transition-all">
+              Add to Shopping Bag
+            </button>
+            <button onclick="orderModalProductViaWhatsApp()" 
+                    class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-medium text-xs tracking-[0.2em] uppercase py-3 transition-all flex items-center justify-center gap-1.5">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+              <span>Order via WhatsApp (877042515)</span>
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================= SLIDE-OUT SHOPPING BAG DRAWER ================= -->
+  <div id="bagDrawerBackdrop" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden transition-opacity duration-300">
+    <div id="bagDrawerPanel" class="fixed right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl flex flex-col transform translate-x-full transition-transform duration-300 ease-in-out">
+      
+      <!-- Header -->
+      <div class="p-6 border-b border-stone-100 flex items-center justify-between">
+        <div>
+          <span class="text-[10px] tracking-[0.3em] uppercase text-maroon-800 font-bold block">Amal Abaya Atelier</span>
+          <h3 class="font-serif text-xl uppercase tracking-wider text-stone-900">Your Shopping Bag</h3>
+        </div>
+        <button onclick="closeBagDrawer()" class="p-1 hover:bg-stone-100 text-stone-700">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Item list -->
+      <div class="flex-1 overflow-y-auto p-6 space-y-4" id="bagItemsList"></div>
+
+      <!-- Empty view -->
+      <div id="emptyBagView" class="hidden flex-1 flex flex-col items-center justify-center p-6 text-center">
+        <i data-lucide="shopping-bag" class="w-12 h-12 text-stone-300 mb-3"></i>
+        <h4 class="font-serif text-base uppercase tracking-wider text-stone-800">Your bag is empty</h4>
+        <p class="text-xs text-stone-600 mt-1 max-w-xs">Discover our royal collection and pick your preferred abaya length.</p>
+        <button onclick="closeBagDrawer(); window.location.hash='#new-arrivals';" 
+                class="mt-4 bg-maroon-800 text-white text-xs tracking-widest uppercase px-6 py-3 font-medium">
+          Explore New Arrivals
+        </button>
+      </div>
+
+      <!-- Summary & Order Actions -->
+      <div id="bagFooterSection" class="p-6 border-t border-stone-100 bg-cream-50 space-y-3 text-xs">
+        <div class="flex justify-between text-stone-600">
+          <span>Delivery in Serrekunda:</span>
+          <span class="font-semibold text-emerald-800">Complimentary (Free)</span>
+        </div>
+        <div class="flex justify-between text-base font-bold text-stone-900 pt-2 border-t border-stone-200">
+          <span>Total:</span>
+          <span class="font-serif text-xl text-maroon-800" id="bagTotalText">KSH 0.00</span>
+        </div>
+
+        <div class="pt-2 space-y-2">
+          <!-- WhatsApp 1-Click Order -->
+          <button onclick="checkoutViaWhatsApp()" 
+                  class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-medium text-xs tracking-[0.2em] uppercase py-3.5 transition-all flex items-center justify-center gap-2 shadow-sm">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            <span>Order Directly on WhatsApp</span>
+          </button>
+          
+          <!-- Web Checkout Form Trigger -->
+          <button onclick="openCheckoutModal()" 
+                  class="w-full bg-maroon-800 hover:bg-maroon-900 text-white font-medium text-xs tracking-[0.2em] uppercase py-3 transition-all">
+            Standard Web Checkout
+          </button>
+        </div>
+
+        <p class="text-[10px] text-center text-stone-600 tracking-wider">
+          Direct atelier contact: 877042515 • babybah22@icloud.com
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================= WEB CHECKOUT MODAL ================= -->
+  <div id="checkoutModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white max-w-md w-full max-h-[92vh] overflow-y-auto border border-stone-200 p-6 sm:p-8">
+      
+      <div class="flex items-center justify-between pb-4 border-b border-stone-100">
+        <div>
+          <span class="text-[10px] tracking-[0.3em] uppercase text-maroon-800 font-bold block">Amal Abaya</span>
+          <h3 class="font-serif text-xl uppercase tracking-wider text-stone-900">Complete Delivery Details</h3>
+        </div>
+        <button onclick="closeCheckoutModal()" class="p-1 text-stone-600 hover:bg-stone-100">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="checkoutForm" onsubmit="handleWebOrderSubmit(event)" class="mt-6 space-y-4 text-xs">
+        <div>
+          <label class="block font-semibold uppercase tracking-wider text-stone-700 mb-1">Full Name *</label>
+          <input type="text" id="orderCustName" required placeholder="Isatou Bah" 
+                 class="w-full border border-stone-300 p-3 text-xs focus:outline-none focus:border-maroon-800">
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold uppercase tracking-wider text-stone-700 mb-1">Phone Number *</label>
+            <input type="tel" id="orderCustPhone" required placeholder="877042515" 
+                   class="w-full border border-stone-300 p-3 text-xs focus:outline-none focus:border-maroon-800">
+          </div>
+          <div>
+            <label class="block font-semibold uppercase tracking-wider text-stone-700 mb-1">Email (Optional)</label>
+            <input type="email" id="orderCustEmail" placeholder="babybah22@icloud.com" 
+                   class="w-full border border-stone-300 p-3 text-xs focus:outline-none focus:border-maroon-800">
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-semibold uppercase tracking-wider text-stone-700 mb-1">Delivery Address / City *</label>
+          <input type="text" id="orderCustAddress" required placeholder="Serrekunda, Kairaba Avenue, House #" 
+                 class="w-full border border-stone-300 p-3 text-xs focus:outline-none focus:border-maroon-800">
+        </div>
+
+        <div>
+          <label class="block font-semibold uppercase tracking-wider text-stone-700 mb-1">Special Tailoring Notes (Optional)</label>
+          <textarea id="orderCustNotes" rows="2" placeholder="e.g. Extra sleeve snap buttons, matching hijab preference..." 
+                    class="w-full border border-stone-300 p-3 text-xs focus:outline-none focus:border-maroon-800"></textarea>
+        </div>
+
+        <div class="p-3 bg-cream-100 border border-stone-200 flex items-center justify-between font-medium">
+          <span>Amount Due:</span>
+          <span class="font-serif text-lg font-bold text-maroon-800" id="checkoutAmountTotal">KSH 0.00</span>
+        </div>
+
+        <button type="submit" id="submitOrderBtn" 
+                class="w-full bg-maroon-800 hover:bg-maroon-900 text-white font-medium text-xs tracking-[0.25em] uppercase py-3.5 transition-all">
+          Confirm Order
+        </button>
+      </form>
+
+    </div>
+  </div>
+
+  <!-- ================= RECEIPT & CELEBRATION MODAL ================= -->
+  <div id="receiptModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white max-w-md w-full border border-stone-200 p-8 text-center space-y-6">
+      
+      <div class="w-14 h-14 rounded-full bg-cream-100 text-maroon-800 mx-auto flex items-center justify-center">
+        <i data-lucide="check" class="w-7 h-7"></i>
+      </div>
+
+      <div>
+        <span class="text-[10px] uppercase tracking-[0.3em] text-maroon-800 font-bold block">Order Confirmed</span>
+        <h3 class="font-serif text-2xl uppercase tracking-wider text-stone-900 mt-1">Thank You For Choosing Amal Abaya</h3>
+        <p class="text-xs text-stone-600 mt-2">
+          Your order notification has been sent to <strong>babybah22@icloud.com</strong> and recorded at our Serrekunda atelier.
+        </p>
+      </div>
+
+      <div class="bg-cream-50 p-4 border border-stone-200 text-left space-y-2 text-xs">
+        <div class="flex justify-between">
+          <span class="text-stone-600">Order Reference:</span>
+          <span class="font-mono font-bold text-maroon-800" id="receiptOrderCode">AMAL-XXXXX</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-stone-600">Customer:</span>
+          <span class="font-bold text-stone-800" id="receiptCustomerName">-</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-stone-600">Total:</span>
+          <span class="font-bold text-stone-900 font-serif text-sm" id="receiptTotal">-</span>
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <a id="receiptWhatsAppLink" href="#" target="_blank" 
+           class="w-full bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold tracking-widest uppercase py-3 block text-center transition-all">
+          Send Confirmation To Phone (WhatsApp: 877042515)
+        </a>
+        <button onclick="closeReceiptModal()" 
+                class="w-full bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-semibold tracking-wider uppercase py-2.5 transition-all">
+          Continue Shopping
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================= FLOATING WHATSAPP CHAT BUTTON ================= -->
+  <a href="https://wa.me/220877042515?text=Hello%20Amal%20Abaya%2C%20I%20would%20like%20to%20inquire%20about%20your%20luxury%20collection." 
+     target="_blank" 
+     class="fixed bottom-6 right-6 z-40 bg-emerald-600 hover:bg-emerald-700 text-white p-3.5 rounded-full shadow-2xl transition-all hover:scale-110 flex items-center justify-center group"
+     title="Direct WhatsApp to 877042515">
+    <i data-lucide="message-circle" class="w-6 h-6"></i>
+    <span class="max-w-0 overflow-hidden whitespace-nowrap group-hover:max-w-xs transition-all duration-300 ease-in-out px-0 group-hover:px-2 text-xs font-bold">
+      Chat on WhatsApp
+    </span>
+  </a>
+
+  <!-- ================= TOAST NOTIFICATION CONTAINER ================= -->
+  <div id="toastContainer" class="fixed bottom-6 left-6 z-50 space-y-2 pointer-events-none"></div>
+
+  <!-- Main JavaScript App -->
+  <script src="/js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+    });
+  </script>
+</body>
+</html>

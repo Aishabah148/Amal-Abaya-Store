@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arawelo | The Heritage & Philosophy</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/custom.css">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            maroon: {
+              DEFAULT: '#541527',
+              dark: '#3D0B19',
+              light: '#6E1F35',
+            },
+            champagne: {
+              DEFAULT: '#F5EFEB',
+              light: '#FBF8F5',
+            },
+            gold: {
+              DEFAULT: '#C5A880',
+              dark: '#A38459',
+            }
+          },
+          fontFamily: {
+            serif: ['Cormorant Garamond', 'Georgia', 'serif'],
+            sans: ['Montserrat', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-white text-stone-900 flex flex-col min-h-screen">
+
+  <div class="bg-[#3D0B19] text-[#F5EFEB] py-2 px-4 text-center text-[11px] tracking-[0.2em] uppercase font-light">
+    Complimentary Delivery Across Kenya for Orders Over KSH 15,000 | Worldwide Bespoke Shipping
+  </div>
+
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-100">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+      <nav class="hidden md:flex items-center space-x-8 text-[12px] uppercase tracking-[0.18em] font-medium text-stone-700">
+        <a href="index.html" class="nav-link hover:text-maroon">Home</a>
+        <a href="shop.html" class="nav-link hover:text-maroon">Shop All</a>
+        <a href="shop.html?category=abayas" class="nav-link hover:text-maroon">Abayas</a>
+        <a href="shop.html?category=hijabs" class="nav-link hover:text-maroon">Hijabs</a>
+        <a href="about.html" class="nav-link active text-maroon font-semibold">About</a>
+        <a href="contact.html" class="nav-link hover:text-maroon">Contact</a>
+      </nav>
+
+      <div class="text-center">
+        <a href="index.html" class="font-serif text-2xl md:text-3xl tracking-[0.25em] font-medium text-maroon uppercase">
+          Arawelo
+        </a>
+      </div>
+
+      <div class="flex items-center space-x-6 text-stone-700">
+        <span class="text-[11px] tracking-widest font-medium text-stone-500">KES (KSH)</span>
+        <button class="cart-drawer-trigger relative hover:text-maroon transition p-1">
+          <svg class="w-5 h-5 stroke-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span class="cart-count-badge hidden absolute -top-1 -right-2 bg-maroon text-white text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="relative bg-stone-900 text-white py-28 px-6 text-center overflow-hidden">
+    <div class="absolute inset-0 opacity-30 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=1600&q=80')"></div>
+    <div class="relative z-10 max-w-3xl mx-auto space-y-4">
+      <span class="text-[10px] uppercase tracking-[0.4em] text-[#C5A880]">The Legacy</span>
+      <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl uppercase tracking-wider font-light">
+        Where Modesty Meets Royalty
+      </h1>
+      <p class="text-xs sm:text-sm text-stone-300 font-light max-w-xl mx-auto leading-relaxed">
+        Named after Queen Arawelo, a legendary queen renowned for sovereign grace and bold leadership, our fashion house redefines modest luxury for the contemporary woman.
+      </p>
+    </div>
+  </section>
+
+  <!-- STORY GRID -->
+  <main class="max-w-7xl mx-auto px-6 py-20 space-y-24">
+    
+    <!-- Block 1 -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+      <div class="aspect-[4/5] bg-stone-100 overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=1000&q=80" alt="Arawelo Craft" class="w-full h-full object-cover object-top" />
+      </div>
+      <div class="space-y-6">
+        <span class="text-[10px] uppercase tracking-[0.3em] text-maroon font-semibold">Artisanal Mastery</span>
+        <h2 class="font-serif text-3xl sm:text-4xl uppercase tracking-wide text-stone-900 font-light">
+          Sculpted in Liquid Silk & Dubai Crepe
+        </h2>
+        <p class="text-xs text-stone-600 leading-relaxed font-light">
+          We believe modest fashion should never compromise on grandeur. Every stitch, cuff, and lapel is engineered with architectural precision. Our signature organzas float effortlessly, holding silhouette without heaviness, while our heavy Dubai crepes drape with royal weight.
+        </p>
+        <p class="text-xs text-stone-600 leading-relaxed font-light">
+          All abayas are accompanied by hand-picked, matching luxury hijabs in either bamboo modal, silk organza, or textured georgette chiffon—eliminating the guesswork of styling.
+        </p>
+      </div>
+    </div>
+
+    <!-- Block 2: Pillars -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 border-t border-stone-200 pt-16">
+      <div class="p-8 bg-[#FBF8F5] space-y-3 border border-stone-100">
+        <h3 class="font-serif text-xl uppercase tracking-wider text-stone-900">Sovereign Dignity</h3>
+        <p class="text-xs text-stone-500 font-light leading-relaxed">
+          Garments designed to empower the wearer with elegance, composure, and unmatched presence in every room.
+        </p>
+      </div>
+      <div class="p-8 bg-[#FBF8F5] space-y-3 border border-stone-100">
+        <h3 class="font-serif text-xl uppercase tracking-wider text-stone-900">Slow Fashion Ethos</h3>
+        <p class="text-xs text-stone-500 font-light leading-relaxed">
+          Produced in limited private capsules to ensure immaculate quality, zero waste, and individual distinction.
+        </p>
+      </div>
+      <div class="p-8 bg-[#FBF8F5] space-y-3 border border-stone-100">
+        <h3 class="font-serif text-xl uppercase tracking-wider text-stone-900">Bespoke Fitting</h3>
+        <p class="text-xs text-stone-500 font-light leading-relaxed">
+          From height 52 to 58 and custom tailored hemlines, we cater to every queen’s exact proportions.
+        </p>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-stone-200 py-12 text-stone-600 text-xs mt-auto">
+    <div class="max-w-7xl mx-auto px-6 text-center space-y-4">
+      <span class="font-serif text-2xl tracking-[0.25em] text-maroon uppercase block font-semibold">ARAWELO</span>
+      <p class="text-stone-400">© 2026 ARAWELO LUXURY. All Rights Reserved. • Nairobi, Kenya</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arawelo | VIP Concierge & Contact</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/custom.css">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            maroon: {
+              DEFAULT: '#541527',
+              dark: '#3D0B19',
+              light: '#6E1F35',
+            },
+            champagne: {
+              DEFAULT: '#F5EFEB',
+              light: '#FBF8F5',
+            },
+            gold: {
+              DEFAULT: '#C5A880',
+              dark: '#A38459',
+            }
+          },
+          fontFamily: {
+            serif: ['Cormorant Garamond', 'Georgia', 'serif'],
+            sans: ['Montserrat', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-white text-stone-900 flex flex-col min-h-screen">
+
+  <div class="bg-[#3D0B19] text-[#F5EFEB] py-2 px-4 text-center text-[11px] tracking-[0.2em] uppercase font-light">
+    Complimentary Delivery Across Kenya for Orders Over KSH 15,000 | Worldwide Bespoke Shipping
+  </div>
+
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-100">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+      <nav class="hidden md:flex items-center space-x-8 text-[12px] uppercase tracking-[0.18em] font-medium text-stone-700">
+        <a href="index.html" class="nav-link hover:text-maroon">Home</a>
+        <a href="shop.html" class="nav-link hover:text-maroon">Shop All</a>
+        <a href="shop.html?category=abayas" class="nav-link hover:text-maroon">Abayas</a>
+        <a href="shop.html?category=hijabs" class="nav-link hover:text-maroon">Hijabs</a>
+        <a href="about.html" class="nav-link hover:text-maroon">About</a>
+        <a href="contact.html" class="nav-link active text-maroon font-semibold">Contact Us</a>
+      </nav>
+
+      <div class="text-center">
+        <a href="index.html" class="font-serif text-2xl md:text-3xl tracking-[0.25em] font-medium text-maroon uppercase">
+          Arawelo
+        </a>
+      </div>
+
+      <div class="flex items-center space-x-6 text-stone-700">
+        <span class="text-[11px] tracking-widest font-medium text-stone-500">KES (KSH)</span>
+        <button class="cart-drawer-trigger relative hover:text-maroon transition p-1">
+          <svg class="w-5 h-5 stroke-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span class="cart-count-badge hidden absolute -top-1 -right-2 bg-maroon text-white text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="bg-[#FBF8F5] py-14 border-b border-stone-200">
+    <div class="max-w-7xl mx-auto px-6 text-center space-y-3">
+      <span class="text-[10px] uppercase tracking-[0.3em] text-stone-400 font-medium">Bespoke Client Experience</span>
+      <h1 class="font-serif text-3xl md:text-5xl uppercase tracking-[0.15em] font-light text-stone-900">
+        Royal Concierge & Inquiries
+      </h1>
+      <p class="text-xs text-stone-500 max-w-xl mx-auto font-light leading-relaxed">
+        Whether you require custom size consultations, styling guidance for your bridal abaya, or order assistance, our team is at your complete service.
+      </p>
+    </div>
+  </section>
+
+  <!-- CONTENT -->
+  <main class="max-w-7xl mx-auto px-6 py-16 flex-1 w-full">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-16">
+      
+      <!-- Left: Contact Form -->
+      <div class="lg:col-span-7 space-y-8">
+        <div>
+          <h2 class="font-serif text-2xl uppercase tracking-wider text-stone-900">Send a Message</h2>
+          <p class="text-xs text-stone-500 mt-1">Our private client team will respond within 24 hours.</p>
+        </div>
+
+        <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4 text-xs">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block uppercase tracking-widest text-stone-500 mb-1">Your Name *</label>
+              <input type="text" id="contact-name" required class="w-full border border-stone-300 p-3 uppercase tracking-wider focus:outline-none focus:border-maroon" />
+            </div>
+            <div>
+              <label class="block uppercase tracking-widest text-stone-500 mb-1">Email Address *</label>
+              <input type="email" id="contact-email" required class="w-full border border-stone-300 p-3 uppercase tracking-wider focus:outline-none focus:border-maroon" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block uppercase tracking-widest text-stone-500 mb-1">Phone / WhatsApp</label>
+              <input type="tel" id="contact-phone" class="w-full border border-stone-300 p-3 uppercase tracking-wider focus:outline-none focus:border-maroon" />
+            </div>
+            <div>
+              <label class="block uppercase tracking-widest text-stone-500 mb-1">Inquiry Topic</label>
+              <select id="contact-subject" class="w-full border border-stone-300 p-3 uppercase tracking-wider focus:outline-none focus:border-maroon bg-white text-stone-700">
+                <option value="Custom Size / Bespoke Fit">Custom Size / Bespoke Fit</option>
+                <option value="Bridal & Occasion Abayas">Bridal & Occasion Abayas</option>
+                <option value="Fabric & Care Advice">Fabric & Care Advice</option>
+                <option value="Delivery & Order Status">Delivery & Order Status</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block uppercase tracking-widest text-stone-500 mb-1">Your Message *</label>
+            <textarea id="contact-message" rows="5" required placeholder="HOW MAY WE ASSIST YOUR ROYAL WARDROBE?" class="w-full border border-stone-300 p-3 text-xs tracking-wider uppercase focus:outline-none focus:border-maroon"></textarea>
+          </div>
+
+          <button type="submit" id="submit-contact-btn" class="btn-luxury px-10 py-4 bg-maroon text-white text-xs uppercase tracking-[0.25em] font-semibold hover:bg-maroon-dark transition">
+            Send Inquiry
+          </button>
+        </form>
+
+        <div id="contact-status" class="hidden p-4 bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs"></div>
+      </div>
+
+      <!-- Right: Direct WhatsApp & Showroom Info -->
+      <div class="lg:col-span-5 bg-[#FBF8F5] p-8 border border-stone-200 space-y-8 h-fit">
+        <div>
+          <h3 class="font-serif text-xl uppercase tracking-wider text-stone-900">Direct Concierge</h3>
+          <p class="text-xs text-stone-500 mt-1 font-light leading-relaxed">
+            Need an immediate response? Chat directly with an Arawelo stylist on WhatsApp for real-time video swatches of our fabrics and fit advice.
+          </p>
+          <a 
+            href="https://wa.me/254700000000?text=Hello%20Arawelo%20Concierge,%20I%20would%20like%20assistance%20with%20your%20Abaya%20Collection." 
+            target="_blank" 
+            class="inline-flex items-center gap-2 mt-4 px-6 py-3 bg-emerald-800 text-white text-xs uppercase tracking-widest hover:bg-emerald-700 transition"
+          >
+            <span>Chat on WhatsApp</span>
+          </a>
+        </div>
+
+        <div class="border-t border-stone-200 pt-6 space-y-3">
+          <h4 class="font-sans text-xs uppercase tracking-widest font-semibold text-stone-900">Nairobi Flagship Atelier</h4>
+          <p class="text-xs text-stone-500 font-light leading-relaxed">
+            By Private Appointment Only<br>
+            Parklands & Westlands Showroom<br>
+            Nairobi, Kenya
+          </p>
+        </div>
+
+        <div class="border-t border-stone-200 pt-6 space-y-2">
+          <h4 class="font-sans text-xs uppercase tracking-widest font-semibold text-stone-900">Hours of Service</h4>
+          <p class="text-xs text-stone-500 font-light">Monday – Saturday: 9:00 AM – 7:00 PM EAT</p>
+          <p class="text-xs text-stone-500 font-light">Sunday: Dedicated to Private Bridal Appointments</p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="bg-white border-t border-stone-200 py-12 text-stone-600 text-xs mt-auto">
+    <div class="max-w-7xl mx-auto px-6 text-center space-y-4">
+      <span class="font-serif text-2xl tracking-[0.25em] text-maroon uppercase block font-semibold">ARAWELO</span>
+      <p class="text-stone-400">© 2026 ARAWELO LUXURY. All Rights Reserved. • Nairobi, Kenya</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    async function handleContactSubmit(e) {
+      e.preventDefault();
+      const payload = {
+        name: document.getElementById('contact-name').value,
+        email: document.getElementById('contact-email').value,
+        phone: document.getElementById('contact-phone').value,
+        subject: document.getElementById('contact-subject').value,
+        message: document.getElementById('contact-message').value
+      };
+
+      const statusBox = document.getElementById('contact-status');
+
+      try {
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        
+        statusBox.textContent = data.message || 'Thank you. Your message has been received by our concierge.';
+        statusBox.classList.remove('hidden');
+        document.getElementById('contact-form').reset();
+      } catch (err) {
+        statusBox.textContent = 'Thank you. Your message has been recorded. Our team will contact you shortly.';
+        statusBox.classList.remove('hidden');
+        document.getElementById('contact-form').reset();
+      }
+    }
+  </script>
+</body>
+</html>

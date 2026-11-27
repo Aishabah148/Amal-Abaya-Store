@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arawelo | The Full Collection</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/custom.css">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            maroon: {
+              DEFAULT: '#541527',
+              dark: '#3D0B19',
+              light: '#6E1F35',
+            },
+            champagne: {
+              DEFAULT: '#F5EFEB',
+              light: '#FBF8F5',
+            },
+            gold: {
+              DEFAULT: '#C5A880',
+              dark: '#A38459',
+            }
+          },
+          fontFamily: {
+            serif: ['Cormorant Garamond', 'Georgia', 'serif'],
+            sans: ['Montserrat', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-white text-stone-900 flex flex-col min-h-screen">
+
+  <!-- 1. ANNOUNCEMENT BAR -->
+  <div class="bg-[#3D0B19] text-[#F5EFEB] py-2 px-4 text-center text-[11px] tracking-[0.2em] uppercase font-light">
+    Complimentary Delivery Across Kenya for Orders Over KSH 15,000 | Worldwide Bespoke Shipping
+  </div>
+
+  <!-- 2. NAVIGATION -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-100">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+      <button id="mobile-menu-btn" class="md:hidden p-2 text-stone-800 focus:outline-none">
+        <svg class="w-6 h-6 stroke-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+
+      <nav class="hidden md:flex items-center space-x-8 text-[12px] uppercase tracking-[0.18em] font-medium text-stone-700">
+        <a href="index.html" class="nav-link hover:text-maroon">Home</a>
+        <a href="shop.html" class="nav-link active text-maroon font-semibold">Shop All</a>
+        <a href="shop.html?category=abayas" class="nav-link hover:text-maroon">Abayas</a>
+        <a href="shop.html?category=hijabs" class="nav-link hover:text-maroon">Hijabs</a>
+        <a href="about.html" class="nav-link hover:text-maroon">About</a>
+        <a href="contact.html" class="nav-link hover:text-maroon">Contact Us</a>
+      </nav>
+
+      <div class="text-center">
+        <a href="index.html" class="font-serif text-2xl md:text-3xl tracking-[0.25em] font-medium text-maroon uppercase">
+          Arawelo
+        </a>
+      </div>
+
+      <div class="flex items-center space-x-6 text-stone-700">
+        <span class="hidden sm:inline-block text-[11px] tracking-widest font-medium text-stone-500">KES (KSH)</span>
+        <button class="cart-drawer-trigger relative hover:text-maroon transition p-1">
+          <svg class="w-5 h-5 stroke-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span class="cart-count-badge hidden absolute -top-1 -right-2 bg-maroon text-white text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3. PAGE BANNER -->
+  <section class="bg-[#FBF8F5] py-14 border-b border-stone-200">
+    <div class="max-w-7xl mx-auto px-6 text-center space-y-3">
+      <span class="text-[10px] uppercase tracking-[0.3em] text-stone-400 font-medium">Curated Haute Modesty</span>
+      <h1 class="font-serif text-3xl md:text-5xl uppercase tracking-[0.15em] font-light text-stone-900">
+        The Complete Collection
+      </h1>
+      <p class="text-xs text-stone-500 max-w-xl mx-auto font-light leading-relaxed">
+        Explore our signature silk organza abayas, Dubai crepe essentials, and featherlight coordinating hijabs.
+      </p>
+    </div>
+  </section>
+
+  <!-- 4. CATALOG TOOLBAR (Search, Filter, Sort) -->
+  <main class="max-w-7xl mx-auto px-6 py-12 flex-1 w-full">
+    
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-stone-100">
+      
+      <!-- Category Tabs -->
+      <div class="flex flex-wrap gap-2 text-xs uppercase tracking-widest">
+        <button onclick="setCategoryFilter('all')" id="tab-all" class="category-tab px-4 py-2 border border-stone-900 bg-stone-900 text-white transition">
+          All Pieces
+        </button>
+        <button onclick="setCategoryFilter('abayas')" id="tab-abayas" class="category-tab px-4 py-2 border border-stone-200 text-stone-700 hover:border-stone-900 transition">
+          Luxury Abayas
+        </button>
+        <button onclick="setCategoryFilter('hijabs')" id="tab-hijabs" class="category-tab px-4 py-2 border border-stone-200 text-stone-700 hover:border-stone-900 transition">
+          Hijabs & Veils
+        </button>
+      </div>
+
+      <!-- Search and Sort -->
+      <div class="flex flex-wrap items-center gap-4">
+        <!-- Live Search -->
+        <div class="relative">
+          <input 
+            type="text" 
+            id="search-input" 
+            placeholder="SEARCH BY COLOR OR STYLE..." 
+            class="pl-8 pr-4 py-2 border border-stone-200 text-xs tracking-wider uppercase focus:outline-none focus:border-maroon w-56 sm:w-64"
+            oninput="handleSearch(this.value)"
+          />
+          <svg class="w-3.5 h-3.5 text-stone-400 absolute left-2.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </div>
+
+        <!-- Sort Select -->
+        <select id="sort-select" onchange="handleSort(this.value)" class="border border-stone-200 py-2 px-3 text-xs tracking-wider uppercase focus:outline-none focus:border-maroon bg-white text-stone-700">
+          <option value="featured">Featured Pieces</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="name-asc">Alphabetical (A-Z)</option>
+        </select>
+      </div>
+
+    </div>
+
+    <!-- Active Filter Info -->
+    <div class="py-4 flex justify-between items-center text-xs text-stone-400 font-light">
+      <span id="product-count-label">Showing all items</span>
+      <span id="filter-tag" class="text-maroon font-medium uppercase tracking-widest text-[10px]"></span>
+    </div>
+
+    <!-- Product Grid -->
+    <div id="shop-products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-14 mt-6">
+      <!-- Injected via JavaScript -->
+    </div>
+
+  </main>
+
+  <!-- 5. FOOTER -->
+  <footer class="bg-white border-t border-stone-200 py-12 text-stone-600 text-xs mt-auto">
+    <div class="max-w-7xl mx-auto px-6 text-center space-y-4">
+      <span class="font-serif text-2xl tracking-[0.25em] text-maroon uppercase block font-semibold">ARAWELO</span>
+      <p class="text-stone-400">© 2026 ARAWELO LUXURY. All Rights Reserved. • Nairobi, Kenya</p>
+    </div>
+  </footer>
+
+  <!-- MINI-CART SLIDE-OVER DRAWER -->
+  <div id="mini-cart-overlay" class="fixed inset-0 bg-black/60 z-50 opacity-0 pointer-events-none transition-opacity duration-300"></div>
+  <aside id="mini-cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl flex flex-col transform translate-x-full transition-transform duration-300 ease-in-out">
+    <div class="px-6 py-5 border-b border-stone-200 flex items-center justify-between">
+      <h3 class="font-serif text-lg uppercase tracking-widest text-stone-900">Your Shopping Bag</h3>
+      <button id="mini-cart-close" class="p-2 text-stone-400 hover:text-stone-800 transition">✕</button>
+    </div>
+    <div id="mini-cart-items" class="flex-1 overflow-y-auto px-6 py-4 divide-y divide-stone-100"></div>
+    <div class="p-6 border-t border-stone-200 bg-stone-50 space-y-4">
+      <div class="flex items-center justify-between text-xs uppercase tracking-widest text-stone-600">
+        <span>Subtotal</span>
+        <span id="mini-cart-subtotal" class="font-semibold text-stone-900 font-mono text-sm">KSH 0</span>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <a href="cart.html" class="block text-center py-3 border border-stone-800 text-stone-900 text-xs uppercase tracking-widest hover:bg-stone-100 transition">View Bag</a>
+        <a href="cart.html#checkout" class="block text-center py-3 bg-maroon text-white text-xs uppercase tracking-widest hover:bg-maroon-dark transition font-medium">Checkout</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- SCRIPTS -->
+  <script src="js/main.js"></script>
+  <script>
+    let allProducts = [];
+    let currentCategory = 'all';
+    let currentSearch = '';
+    let currentSort = 'featured';
+
+    // Parse URL query parameter (e.g. ?category=abayas)
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.has('category')) {
+      currentCategory = urlParams.get('category');
+    }
+
+    async function fetchProducts() {
+      try {
+        const res = await fetch('/api/products');
+        const json = await res.json();
+        if (json.success && json.data) {
+          allProducts = json.data;
+        } else {
+          loadHardcodedFallback();
+        }
+      } catch (e) {
+        loadHardcodedFallback();
+      }
+      renderProducts();
+      updateCategoryTabsUI();
+    }
+
+    function loadHardcodedFallback() {
+      allProducts = [
+        { id: 'maroon-arawelo-abaya', name: 'Luxury Maroon Arawelo Abaya', category: 'abayas', price: 5000, tag: 'Signature Edition', image: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=80', description: 'Includes matching luxury chiffon hijab' },
+        { id: 'white-pearl-abaya', name: 'Pearl White Embroidered Abaya', category: 'abayas', price: 5000, tag: 'Bridal & Occasion', image: 'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=800&q=80', description: 'Includes matching luxury white veil' },
+        { id: 'black-obsidian-beaded-abaya', name: 'Midnight Obsidian Beaded Abaya', category: 'abayas', price: 5000, tag: 'Timeless Classic', image: 'https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=800&q=80', description: 'Crystal pearl cuffs & stone-trim hijab' },
+        { id: 'silver-mist-organza-abaya', name: 'Silver Mist Organza Abaya', category: 'abayas', price: 5000, tag: 'Modern Modesty', image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80', description: 'Layered with pastel modal coordinating veil' },
+        { id: 'champagne-satin-abaya', name: 'Champagne Satin Open Abaya', category: 'abayas', price: 5000, tag: 'Golden Hour Glow', image: 'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=800&q=80', description: 'Gloss satin drape with belt & slip' },
+        { id: 'royal-sapphire-shimmer-abaya', name: 'Royal Sapphire Shimmer Abaya', category: 'abayas', price: 5000, tag: 'Evening Glamour', image: 'https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=800&q=80', description: 'Metallic sheen butterfly cut with veil' },
+        { id: 'royal-maroon-silk-hijab', name: 'Signature Maroon Modal Hijab', category: 'hijabs', price: 1800, tag: 'Essential Luxury', image: 'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=800&q=80', description: 'Pure bamboo modal with laser-cut edges' },
+        { id: 'champagne-chiffon-hijab', name: 'Champagne Premium Chiffon Hijab', category: 'hijabs', price: 1500, tag: 'Everyday Elegance', image: 'https://images.unsplash.com/photo-1609357605129-26f69add5d6e?auto=format&fit=crop&w=800&q=80', description: 'High-density textured chiffon veil' }
+      ];
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('shop-products-grid');
+      const countLabel = document.getElementById('product-count-label');
+      
+      let list = [...allProducts];
+
+      // Filter by category
+      if (currentCategory !== 'all') {
+        list = list.filter(p => p.category.toLowerCase() === currentCategory.toLowerCase());
+      }
+
+      // Filter by search
+      if (currentSearch.trim()) {
+        const q = currentSearch.toLowerCase();
+        list = list.filter(p => p.name.toLowerCase().includes(q) || (p.description && p.description.toLowerCase().includes(q)));
+      }
+
+      // Sort
+      if (currentSort === 'price-asc') {
+        list.sort((a, b) => a.price - b.price);
+      } else if (currentSort === 'price-desc') {
+        list.sort((a, b) => b.price - a.price);
+      } else if (currentSort === 'name-asc') {
+        list.sort((a, b) => a.name.localeCompare(b.name));
+      }
+
+      countLabel.textContent = `Showing ${list.length} item${list.length === 1 ? '' : 's'}`;
+
+      if (list.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full py-20 text-center text-stone-500">
+            <p class="font-serif text-xl text-stone-800">No pieces found matching your criteria</p>
+            <p class="text-xs text-stone-400 mt-2">Try clearing your search or exploring another category.</p>
+            <button onclick="resetFilters()" class="mt-4 px-6 py-2.5 bg-maroon text-white text-xs uppercase tracking-widest">
+              Reset Filters
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = list.map(item => `
+        <div class="product-card group flex flex-col">
+          <div class="product-image-container aspect-[3/4] mb-4">
+            <a href="product.html?id=${item.id}">
+              <img src="${item.image}" alt="${item.name}" class="product-image w-full h-full object-cover object-top" />
+            </a>
+            <span class="absolute top-3 left-3 bg-white/90 text-stone-900 text-[9px] uppercase tracking-widest px-2.5 py-1 backdrop-blur-xs font-medium">
+              ${item.tag || item.category}
+            </span>
+            <button 
+              onclick="addToCartById('${item.id}')"
+              class="absolute bottom-0 inset-x-0 bg-maroon/90 text-white text-[11px] uppercase tracking-[0.2em] py-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 backdrop-blur-sm hover:bg-maroon"
+            >
+              + Add to Luxury Bag
+            </button>
+          </div>
+          <div class="space-y-1">
+            <p class="text-xs uppercase tracking-wider text-stone-900 font-semibold">${formatKsh(item.price)}.</p>
+            <a href="product.html?id=${item.id}" class="block font-serif text-base text-stone-700 hover:text-maroon transition font-medium">
+              ${item.name}
+            </a>
+            <p class="text-[11px] text-stone-400 line-clamp-1">${item.description || 'Exclusive haute couture modest creation'}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addToCartById(id) {
+      const product = allProducts.find(p => p.id === id);
+      if (product) {
+        addToCart(product, '54 (M)', 1);
+      }
+    }
+
+    function setCategoryFilter(cat) {
+      currentCategory = cat;
+      updateCategoryTabsUI();
+      renderProducts();
+    }
+
+    function updateCategoryTabsUI() {
+      const tabs = {
+        'all': document.getElementById('tab-all'),
+        'abayas': document.getElementById('tab-abayas'),
+        'hijabs': document.getElementById('tab-hijabs')
+      };
+
+      Object.keys(tabs).forEach(key => {
+        const tab = tabs[key];
+        if (!tab) return;
+        if (key === currentCategory) {
+          tab.className = 'category-tab px-4 py-2 border border-stone-900 bg-stone-900 text-white transition';
+        } else {
+          tab.className = 'category-tab px-4 py-2 border border-stone-200 text-stone-700 hover:border-stone-900 transition';
+        }
+      });
+    }
+
+    function handleSearch(val) {
+      currentSearch = val;
+      renderProducts();
+    }
+
+    function handleSort(val) {
+      currentSort = val;
+      renderProducts();
+    }
+
+    function resetFilters() {
+      currentCategory = 'all';
+      currentSearch = '';
+      currentSort = 'featured';
+      document.getElementById('search-input').value = '';
+      document.getElementById('sort-select').value = 'featured';
+      updateCategoryTabsUI();
+      renderProducts();
+    }
+
+    document.addEventListener('DOMContentLoaded', fetchProducts);
+  </script>
+</body>
+</html>
