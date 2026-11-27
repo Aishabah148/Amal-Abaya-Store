@@ -37,12 +37,11 @@ app.use((err, req, res, next) => {
   console.error('Server error:', err);
   res.status(500).json({ success: false, message: 'Internal Server Error' });
 });
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+  });
+}
 
-app.listen(PORT, () => {
-  console.log(`\n======================================================`);
-  console.log(`🧕 Amal Abaya — Luxury Modest Fashion Store is Live!`);
-  console.log(`🌐 Server URL: http://localhost:${PORT}`);
-  console.log(`📍 Location: Serrekunda | 📞 Phone: 877042515`);
-  console.log(`✉️ Email Forwarding: babybah22@icloud.com`);
-  console.log(`======================================================\n`);
-});
+module.exports = app;
+
